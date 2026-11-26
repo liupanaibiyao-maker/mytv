@@ -658,22 +658,47 @@ async function search() {
             }
         });
 
-        // 只保留资源名称与搜索词模糊匹配的结果，并优先展示名称开头就匹配的资源
-        const normalizedQuery = query.trim().toLowerCase();
-        allResults = allResults.filter(item =>
-            (item.vod_name || '').toString().trim().toLowerCase().includes(normalizedQuery)
-        );
+        // 搜索结果按资源名称做模糊匹配，并让名称命中的资源排在前面
+        const compactQuery = query.toLowerCase().replace(/[\s\p{P}]+/gu, '');
+        const getNameScore = (item) => {
+            const rawName = (item.vod_name || '').toString();
+            const compactName = rawName.toLowerCase().replace(/[\s\p{P}]+/gu, '');
+            const lowerName = rawName.toLowerCase();
 
-        allResults.sort((a, b) => {
-            const nameA = (a.vod_name || '').toString().trim().toLowerCase();
-            const nameB = (b.vod_name || '').toString().trim().toLowerCase();
-            const prefixCompare = Number(!nameA.startsWith(normalizedQuery)) - Number(!nameB.startsWith(normalizedQuery));
-            if (prefixCompare !== 0) return prefixCompare;
+            if (compactName.includes(compactQuery)) {
+                let score = lowerName.startsWith(query.toLowerCase()) ? 0 : 1;
+                score += compactName.indexOf(compactQuery);
+                return score;
+            }
 
-            const nameCompare = (a.vod_name || '').localeCompare(b.vod_name || '');
+            const queryChars = [...compactQuery];
+            const nameChars = [...compactName];
+            let queryIndex = 0;
+            let firstMatchIndex = -1;
+            for (let index = 0; index < nameChars.length && queryIndex < queryChars.length; index++) {
+                if (nameChars[index] === queryChars[queryIndex]) {
+                    if (firstMatchIndex < 0) firstMatchIndex = index;
+                    queryIndex++;
+                }
+            }
+            return queryIndex === queryChars.length ? 2 + firstMatchIndex : Number.MAX_SAFE_INTEGER;
+        };
+
+        const scoredResults = allResults.map(item => ({
+            item,
+            score: getNameScore(item),
+        }));
+        scoredResults.sort((a, b) => {
+            if (a.score !== b.score) return a.score - b.score;
+            const nameCompare = (a.item.vod_name || '').localeCompare(b.item.vod_name || '');
             if (nameCompare !== 0) return nameCompare;
-            return (a.source_name || '').localeCompare(b.source_name || '');
+            return (a.item.source_name || '').localeCompare(b.item.source_name || '');
         });
+
+        // 只展示资源名称与搜索词模糊匹配的结果
+        allResults = scoredResults
+            .filter(result => result.score < Number.MAX_SAFE_INTEGER)
+            .map(result => result.item);
 
         // 更新搜索结果计数
         const searchResultsCount = document.getElementById('searchResultsCount');
