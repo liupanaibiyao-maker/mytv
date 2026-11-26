@@ -178,6 +178,99 @@ const API_SITES = {
     //     api: 'https://api.ukuapi88.com/api.php/provide/vod',
     //     name: 'U酷资源'
     // },
+    // 新增内置资源源（已按接口地址去重）
+    lzapi: {
+        api: 'https://cj.lziapi.com/api.php/provide/vod/',
+        name: '量子资源',
+    },
+    heiliao: {
+        api: 'https://www.heiliaozyapi.com/api.php/provide/vod/',
+        name: '海量资源网',
+    },
+    guangsu: {
+        api: 'https://api.guangsuapi.com/api.php/provide/vod/',
+        name: '江苏资源(_xml)',
+    },
+    y2716: {
+        api: 'https://m.2716y.com/api.php/provide/vod/',
+        name: '2716y高清',
+    },
+    vodjx: {
+        api: 'https://www.vodjx.cn/api.php/provide/vod/',
+        name: 'vodjx 采集',
+    },
+    v11166: {
+        api: 'https://api.11166.tv/api.php/provide/vod/',
+        name: '11166 视频',
+    },
+    tv020: {
+        api: 'https://www.020tv.com/api.php/provide/vod/',
+        name: '020TV 采集',
+    },
+    xuanyun8: {
+        api: 'https://www.xuanyun8.vip/api.php/provide/vod/',
+        name: '玄云8 资源',
+    },
+    qianmo: {
+        api: 'https://www.qianmoke.com/api.php/provide/vod/',
+        name: '千魔API',
+    },
+    vipmv: {
+        api: 'https://www.vipmv.cc/api.php/provide/vod/',
+        name: 'VIPMV 资源',
+    },
+    vodimg: {
+        api: 'https://cj.vodimg.top/api.php/provide/vod/',
+        name: 'vodimg 大杂烩',
+    },
+    xiaomaomi: {
+        api: 'https://m.xiaomaomi.cc/api.php/provide/vod/',
+        name: '小猫咪采集',
+    },
+    laoliu: {
+        api: 'https://www.laoliuzyw.com/api.php/provide/vod/',
+        name: '老流资源网',
+    },
+    piaoxue: {
+        api: 'https://www.piaoxh.com/api.php/provide/vod/',
+        name: '飘雪高清',
+    },
+    ys336: {
+        api: 'https://www.336ysapi.com/api.php/provide/vod/',
+        name: '336 影视站',
+    },
+    kan81: {
+        api: 'https://www.kan81.com/api.php/provide/vod/',
+        name: '看剧吧 81',
+    },
+    vod60s: {
+        api: 'https://www.vod60s.com/api.php/provide/vod/',
+        name: 'VOD 60S',
+    },
+    wujin_new: {
+        api: 'https://www.wujinapi.com/api.php/provide/vod/',
+        name: '无界API',
+    },
+    tiankong: {
+        api: 'https://api.tiankongapi.com/api.php/provide/vod/',
+        name: '天空API(直连m3u8)',
+    },
+    vod889: {
+        api: 'https://www.vod889.com/api.php/provide/vod/',
+        name: 'Vod889(国际多语言)',
+    },
+    juliang: {
+        api: 'https://api.juliang.live/api/provide/vod',
+        name: '巨量资源',
+    },
+    fantuan: {
+        api: 'https://www.fantuan.tv/api.php/provide/vod/',
+        name: '饭团影视',
+    },
+    qiqidys: {
+        api: 'https://www.qiqidys.com/api.php/provide/vod/',
+        name: '七七资源',
+    },
 };
 
 // 添加聚合搜索的配置选项
