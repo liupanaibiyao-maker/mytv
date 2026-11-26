@@ -658,6 +658,12 @@ async function search() {
             }
         });
 
+        // 搜索结果计数只按视频名称匹配，避免其他字段命中导致数量虚高
+        const normalizedQuery = query.toLowerCase();
+        allResults = allResults.filter(item =>
+            (item.vod_name || '').toString().toLowerCase().includes(normalizedQuery)
+        );
+
         // 对搜索结果进行排序：按名称优先，名称相同时按接口源排序
         allResults.sort((a, b) => {
             // 首先按照视频名称排序
