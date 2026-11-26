@@ -658,19 +658,20 @@ async function search() {
             }
         });
 
-        // 搜索结果计数只按视频名称匹配，避免其他字段命中导致数量虚高
-        const normalizedQuery = query.toLowerCase();
+        // 只保留资源名称与搜索词模糊匹配的结果，并优先展示名称开头就匹配的资源
+        const normalizedQuery = query.trim().toLowerCase();
         allResults = allResults.filter(item =>
-            (item.vod_name || '').toString().toLowerCase().includes(normalizedQuery)
+            (item.vod_name || '').toString().trim().toLowerCase().includes(normalizedQuery)
         );
 
-        // 对搜索结果进行排序：按名称优先，名称相同时按接口源排序
         allResults.sort((a, b) => {
-            // 首先按照视频名称排序
+            const nameA = (a.vod_name || '').toString().trim().toLowerCase();
+            const nameB = (b.vod_name || '').toString().trim().toLowerCase();
+            const prefixCompare = Number(!nameA.startsWith(normalizedQuery)) - Number(!nameB.startsWith(normalizedQuery));
+            if (prefixCompare !== 0) return prefixCompare;
+
             const nameCompare = (a.vod_name || '').localeCompare(b.vod_name || '');
             if (nameCompare !== 0) return nameCompare;
-            
-            // 如果名称相同，则按照来源排序
             return (a.source_name || '').localeCompare(b.source_name || '');
         });
 
