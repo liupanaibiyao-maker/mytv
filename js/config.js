@@ -271,6 +271,46 @@ const API_SITES = {
         api: 'https://www.qiqidys.com/api.php/provide/vod/',
         name: '七七资源',
     },
+    wujin_api: {
+        api: 'https://api.wujinapi.com/api.php/provide/vod/',
+        name: '无尽资源',
+    },
+    hhzy: {
+        api: 'https://hhzyapi.com/api.php/provide/vod',
+        name: '豪华资源',
+    },
+    hongniu: {
+        api: 'https://www.hongniuzy2.com/api.php/provide/vod/',
+        name: '红牛资源',
+    },
+    ffzy_api: {
+        api: 'http://cj.ffzyapi.com/api.php/provide/vod/',
+        name: '非凡资源',
+    },
+    jinying: {
+        api: 'https://jyzyapi.com/provide/vod/from/jinyingm3u8',
+        name: '金鹰资源',
+    },
+    huya: {
+        api: 'https://www.huyaapi.com/api.php/provide/vod/',
+        name: '虎牙资源',
+    },
+    subo: {
+        api: 'https://subocaiji.com/api.php/provide/vod/',
+        name: '速博资源',
+    },
+    modu_api: {
+        api: 'https://caiji.moduapi.cc/api.php/provide/vod/',
+        name: '魔都采集',
+    },
+    xinlang: {
+        api: 'https://api.xinlangapi.com/xinlangapi.php/provide/vod/',
+        name: '新浪资源',
+    },
+    zy1080: {
+        api: 'https://api.1080zyku.com/inc/api_mac10.php/',
+        name: '1080资源库',
+    },
 };
 
 // 添加聚合搜索的配置选项

@@ -1,5 +1,7 @@
 // 全局变量
-let selectedAPIs = JSON.parse(localStorage.getItem('selectedAPIs') || '["dyttzy", "ruyi", "bfzy", "tyyszy", "ffzy", "heimuer", "zy360", "iqiyi", "wolong", "hwba", "jisu", "dbzy", "mozhua", "mdzy", "zuid", "yinghua", "baidu", "wujin", "wwzy", "ikun", "lzapi", "heiliao", "guangsu", "y2716", "vodjx", "v11166", "tv020", "xuanyun8", "qianmo", "vipmv", "vodimg", "xiaomaomi", "laoliu", "piaoxue", "ys336", "kan81", "vod60s", "wujin_new", "tiankong", "vod889", "juliang", "fantuan", "qiqidys"]'); // 默认选中资源
+const DEFAULT_SELECTED_APIS = ["dyttzy", "ruyi", "bfzy", "tyyszy", "ffzy", "heimuer", "zy360", "iqiyi", "wolong", "hwba", "jisu", "dbzy", "mozhua", "mdzy", "zuid", "yinghua", "baidu", "wujin", "wwzy", "ikun", "lzapi", "heiliao", "guangsu", "y2716", "vodjx", "v11166", "tv020", "xuanyun8", "qianmo", "vipmv", "vodimg", "xiaomaomi", "laoliu", "piaoxue", "ys336", "kan81", "vod60s", "wujin_new", "tiankong", "vod889", "juliang", "fantuan", "qiqidys", "wujin_api", "hhzy", "hongniu", "ffzy_api", "jinying", "huya", "subo", "modu_api", "xinlang", "zy1080"];
+const DEFAULT_SOURCES_VERSION = '2';
+let selectedAPIs = JSON.parse(localStorage.getItem('selectedAPIs') || JSON.stringify(DEFAULT_SELECTED_APIS)); // 默认选中资源
 let customAPIs = JSON.parse(localStorage.getItem('customAPIs') || '[]'); // 存储自定义API列表
 
 // 添加当前播放的集数索引
@@ -13,22 +15,11 @@ let episodesReversed = false;
 
 // 页面初始化
 document.addEventListener('DOMContentLoaded', function () {
-    // 初始化API复选框
-    initAPICheckboxes();
-
-    // 初始化自定义API列表
-    renderCustomAPIsList();
-
-    // 初始化显示选中的API数量
-    updateSelectedApiCount();
-
-    // 渲染搜索历史
-    renderSearchHistory();
-
-    // 设置默认API选择（如果是第一次加载）
+    // 设置默认API选择（如果是第一次加载或内置源有更新）
+    const storedDefaultsVersion = localStorage.getItem('defaultSourcesVersion');
     if (!localStorage.getItem('hasInitializedDefaults')) {
         // 默认选中资源
-        selectedAPIs = ["dyttzy", "ruyi", "bfzy", "tyyszy", "ffzy", "heimuer", "zy360", "iqiyi", "wolong", "hwba", "jisu", "dbzy", "mozhua", "mdzy", "zuid", "yinghua", "baidu", "wujin", "wwzy", "ikun", "lzapi", "heiliao", "guangsu", "y2716", "vodjx", "v11166", "tv020", "xuanyun8", "qianmo", "vipmv", "vodimg", "xiaomaomi", "laoliu", "piaoxue", "ys336", "kan81", "vod60s", "wujin_new", "tiankong", "vod889", "juliang", "fantuan", "qiqidys"];
+        selectedAPIs = [...DEFAULT_SELECTED_APIS];
         localStorage.setItem('selectedAPIs', JSON.stringify(selectedAPIs));
 
         // 默认选中过滤开关
@@ -40,7 +31,26 @@ document.addEventListener('DOMContentLoaded', function () {
 
         // 标记已初始化默认值
         localStorage.setItem('hasInitializedDefaults', 'true');
+    } else if (storedDefaultsVersion !== DEFAULT_SOURCES_VERSION) {
+        // 新增内置源后自动补选，不影响用户后续手动取消
+        const availableApiIds = Object.keys(API_SITES).filter(apiKey => !API_SITES[apiKey].adult);
+        selectedAPIs = Array.from(new Set([...selectedAPIs, ...availableApiIds]));
+        localStorage.setItem('selectedAPIs', JSON.stringify(selectedAPIs));
     }
+
+    localStorage.setItem('defaultSourcesVersion', DEFAULT_SOURCES_VERSION);
+
+    // 初始化API复选框
+    initAPICheckboxes();
+
+    // 初始化自定义API列表
+    renderCustomAPIsList();
+
+    // 初始化显示选中的API数量
+    updateSelectedApiCount();
+
+    // 渲染搜索历史
+    renderSearchHistory();
 
     // 设置黄色内容过滤器开关初始状态
     const yellowFilterToggle = document.getElementById('yellowFilterToggle');

@@ -109,9 +109,24 @@ async function searchByAPIAndKeyWord(apiId, query) {
             });
         }
         
-        return results;
+        return dedupeSearchResults(results);
     } catch (error) {
         console.warn(`API ${apiId} 搜索失败:`, error);
         return [];
     }
+}
+
+// 过滤同一来源内的重复结果
+function dedupeSearchResults(results) {
+    if (!Array.isArray(results)) return results;
+    const seen = new Set();
+    return results.filter(item => {
+        const sourceCode = item.source_code || '';
+        const rawId = (item.vod_id ?? item.id ?? '').toString().trim();
+        const rawName = (item.vod_name || item.name || '').toString().trim();
+        const key = rawId ? `${sourceCode}::id::${rawId}` : `${sourceCode}::name::${rawName}`;
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+    });
 }
